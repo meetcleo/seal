@@ -147,7 +147,7 @@ RSpec.describe GithubFetcher do
     allow(fake_octokit_client).to receive_message_chain('user.login')
     allow(fake_octokit_client).to receive(:auto_paginate=).with(false)
     response = double(items: [pull_2266, pull_2248, pull_2295])
-    allow(fake_octokit_client).to receive(:search_issues).with("is:pr state:open user:alphagov archived:false -is:draft", per_page: 100).and_return(response)
+    allow(fake_octokit_client).to receive(:search_issues).with("is:pr state:open user:alphagov archived:false -is:draft", { per_page: 100 }).and_return(response)
     allow(fake_octokit_client).to receive(:last_response).and_return(double(data: response, rels: { next: nil }))
 
     allow(fake_octokit_client).to receive(:issue_comments).with(whitehall_repo_name, 2266).and_return(comments_2266)

@@ -1,5 +1,6 @@
 {
   "name": "Seal: A Slack Github PR Bot",
+  "stack": "heroku-26",
   "description": "A bot that notifies Slack about open GitHub PRs.",
   "keywords": [
     "slack",
